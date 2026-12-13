@@ -1,10 +1,10 @@
 // @ts-check
 /** Slice rich item fields while preserving checked/style settings and item identities.
- * @template {{items: import('../../shared/blockDataTypes.js').ListItem[], style?: string}} D
- * @returns {import('../../plugin-kit/types').SelectionSliceCapability<D>}
+ * @template {{items: import('@shelamkoff/rector-model/shared/blockDataTypes.js').ListItem[], style?: string}} D
+ * @returns {import('@shelamkoff/rector-model/plugin-kit/types').SelectionSliceCapability<D>}
  */
 export function createItemSelectionSlice(){
-  return Object.freeze(/** @satisfies {import('../../plugin-kit/types').SelectionSliceCapability<D>} */ ({
+  return Object.freeze(/** @satisfies {import('@shelamkoff/rector-model/plugin-kit/types').SelectionSliceCapability<D>} */ ({
     split(data,start,end,context){
       const first=data.items.findIndex(item=>`item:${item.id}`===start.fieldKey)
       const last=data.items.findIndex(item=>`item:${item.id}`===end.fieldKey)

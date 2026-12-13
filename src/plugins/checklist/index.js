@@ -38,12 +38,12 @@ function caretAtStart(field,range){
 /**
  * Create the immutable Checklist v2 definition with stable item identities.
  * @param {{injectStyles?: boolean, css?: string}} [config]
- * @returns {import('../../plugin-kit/types').BlockPluginDefinition<{items:Array<{id:string,text:string,checked:boolean}>}>}
+ * @returns {import('@shelamkoff/rector-model/plugin-kit/types').BlockPluginDefinition<{items:Array<{id:string,text:string,checked:boolean}>}>}
  */
 export function createChecklistPlugin(config = {}) {
-  /** @type {import('../../plugin-kit/types').SelectionSliceCapability<import('../../shared/blockDataTypes.js').ChecklistData>} */
+  /** @type {import('@shelamkoff/rector-model/plugin-kit/types').SelectionSliceCapability<import('@shelamkoff/rector-model/shared/blockDataTypes.js').ChecklistData>} */
   const selectionSlice=createItemSelectionSlice()
-  /** @type {import('../../plugin-kit/types').BlockCapabilities<{items:Array<{id:string,text:string,checked:boolean}>}>} */
+  /** @type {import('@shelamkoff/rector-model/plugin-kit/types').BlockCapabilities<{items:Array<{id:string,text:string,checked:boolean}>}>} */
   const capabilities=Object.freeze({
     selectionSlice,
     formatting:Object.freeze({inlineTools:true}),
@@ -61,7 +61,7 @@ export function createChecklistPlugin(config = {}) {
         return {items:[...target.items,...extra]}
       },
     }),
-    shortcuts:Object.freeze(/** @type {import('../../plugin-kit/types').ShortcutCapability<any>} */ ({
+    shortcuts:Object.freeze(/** @type {import('@shelamkoff/rector-model/plugin-kit/types').ShortcutCapability<any>} */ ({
       handle(input,data,context){
         const id=input.fieldKey.startsWith('item:')?input.fieldKey.slice(5):''
         const index=data.items.findIndex(item=>item.id===id)
